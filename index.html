@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Quidditch at the Cabin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --gold: #dfc59b;
+    --white: #f6efe5;
+    --ice: #c4dfef;
+    --muted: #a6bbc9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--white);
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #526978,
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #233746,
+            #131f2b,
+            #10171e
+        );
+}
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.flake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: .6;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh)
+        translateX(45px) rotate(180deg);
+    }
+}
+
+main {
+    position: relative;
+    max-width: 760px;
+    margin: auto;
+    padding: 25px 18px 50px;
+}
+
+header {
+    text-align: center;
+    padding: 35px 0;
+}
+
+.eyebrow {
+    font-family: Cinzel, serif;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+h1 {
+    font-family: Cinzel, serif;
+    font-size: clamp(34px, 8vw, 65px);
+    line-height: 1.1;
+    font-weight: 600;
+    margin: 20px 0 0;
+}
+
+.script {
+    color: var(--gold);
+    font-family: Caveat, cursive;
+    font-size: 37px;
+    margin: 0 0 15px;
+}
+
+.divider {
+    color: var(--gold);
+    letter-spacing: 12px;
+    margin: 15px 0;
+}
+
+.teams {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.team {
+    min-height: 100px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border: 1px solid #ffffff50;
+    padding: 15px 8px;
+    font-family: Cinzel, serif;
+    font-size: clamp(13px, 3vw, 19px);
+}
+
+.children {
+    background: linear-gradient(
+        135deg,
+        #3c5d79,
+        #1e344b
+    );
+}
+
+.couples {
+    background: linear-gradient(
+        135deg,
+        #78505d,
+        #3b2736
+    );
+}
+
+.versus {
+    color: var(--gold);
+    font-family: Cinzel, serif;
+    font-size: 12px;
+}
+
+.game {
+    border: 1px solid #d8c5a455;
+    background: #182632df;
+    backdrop-filter: blur(12px);
+    border-radius: 6px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px #00000035;
+}
+
+.dice-area {
+    position: relative;
+    margin: 25px auto;
+    width: 180px;
+    height: 190px;
+    display: grid;
+    place-items: center;
+}
+
+.dice-area::before {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #a6d9ff45;
+    filter: blur(35px);
+}
+
+.die {
+    position: relative;
+    width: 170px;
+    height: 185px;
+    display: grid;
+    place-items: center;
+
+    clip-path: polygon(
+        50% 0%, 94% 25%,
+        94% 75%, 50% 100%,
+        6% 75%, 6% 25%
+    );
+
+    background:
+        conic-gradient(
+            from 30deg,
+            #9bb6cf 0deg 60deg,
+            #64829e 60deg 120deg,
+            #46617b 120deg 180deg,
+            #7796ae 180deg 240deg,
+            #b3cddd 240deg 300deg,
+            #edf8ff 300deg 360deg
+        );
+
+    color: #20394d;
+    font-family: Cinzel, serif;
+    font-size: 65px;
+    font-weight: 700;
+}
+
+.die::before {
+    content: "";
+    position: absolute;
+    inset: 17px;
+    background: #e4eff5a0;
+
+    clip-path: polygon(
+        50% 0%,
+        100% 78%,
+        0% 78%
+    );
+}
+
+.die span {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 1px white;
+}
+
+.rolling {
+    animation: diceRoll .55s ease;
+}
+
+@keyframes diceRoll {
+    35% {
+        transform: rotate(25deg) scale(.82);
+    }
+
+    70% {
+        transform: rotate(-12deg) scale(1.05);
+    }
+}
+
+button {
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    background: linear-gradient(
+        135deg,
+        #f0e1c5,
+        #c3a36f
+    );
+    color: #30291e;
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 16px 30px;
+    cursor: pointer;
+    transition: filter .2s;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--ice);
+    outline-offset: 4px;
+}
+
+.weather {
+    margin-top: 30px;
+    padding: 25px 15px;
+    border-top: 1px solid #ffffff25;
+}
+
+.weather-icon {
+    font-size: 40px;
+    color: var(--ice);
+}
+
+.weather h2 {
+    font-family: Cinzel, serif;
+    font-weight: 600;
+    font-size: 23px;
+    color: var(--ice);
+    margin: 10px 0;
+}
+
+.description {
+    color: #c7d8e3;
+    font-size: 22px;
+    line-height: 1.45;
+    max-width: 460px;
+    margin: 15px auto;
+}
+
+.penalty-text {
+    color: #efb9b4;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #ffffff25;
+    border-bottom: 1px solid #ffffff25;
+    padding: 20px 0;
+}
+
+.result {
+    border-right: 1px solid #ffffff25;
+}
+
+.result:last-child {
+    border: none;
+}
+
+.result label {
+    display: block;
+    color: var(--muted);
+    font-family: Cinzel, serif;
+    font-size: 10px;
+}
+
+.number {
+    font-family: Cinzel, serif;
+    font-size: 33px;
+    margin-top: 10px;
+}
+
+.negative {
+    color: #efb9b4;
+}
+
+.final {
+    color: #b7dfc8;
+}
+
+.timer {
+    margin-top: 25px;
+    padding: 15px;
+}
+
+.timer-title {
+    font-family: Cinzel, serif;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#timer {
+    color: var(--gold);
+    font-family: Cinzel, serif;
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+    margin-top: 10px;
+}
+
+#status {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: var(--gold);
+    font-family: Caveat, cursive;
+    font-size: 24px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 480px) {
+    .game {
+        padding: 25px 12px;
+    }
+
+    .description {
+        font-size: 20px;
+    }
+
+    .script {
+        font-size: 31px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .snow {
+        display: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<main>
+
+<header>
+
+    <div class="eyebrow">
+        Layla & Logan's Cabin
+    </div>
+
+    <h1>Winter Quidditch</h1>
+
+    <p class="script">
+        A snowy afternoon with friends.
+    </p>
+
+    <div class="divider">✧ ❄ ✧</div>
+
+</header>
+
+<section class="teams">
+
+    <div class="team children">
+        Team Niños/as
+    </div>
+
+    <div class="versus">VS</div>
+
+    <div class="team couples">
+        Team Parejita
+    </div>
+
+</section>
+
+<section class="game">
+
+    <div class="eyebrow">
+        D20 · Winter Edition
+    </div>
+
+    <div class="dice-area">
+
+        <div class="die" id="die">
+            <span id="dieNumber">20</span>
+        </div>
+
+    </div>
+
+    <button id="rollButton">
+        Lanzar dado
+    </button>
+
+    <div id="weather" class="weather"
+         aria-live="polite" hidden>
+
+        <div class="weather-icon"
+             id="weatherIcon">❄</div>
+
+        <h2 id="weatherTitle"></h2>
+
+        <p class="description"
+           id="weatherDescription"></p>
+
+        <p class="penalty-text"
+           id="penaltyText"></p>
+
+        <div class="results">
+
+            <div class="result">
+
+                <label>Tirada original</label>
+
+                <div class="number"
+                     id="original">—</div>
+
+            </div>
+
+            <div class="result">
+
+                <label>Penalización</label>
+
+                <div class="number negative"
+                     id="penalty">—</div>
+
+            </div>
+
+            <div class="result">
+
+                <label>Resultado final</label>
+
+                <div class="number final"
+                     id="final">—</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="timer">
+
+        <div class="timer-title">
+            Próximo lanzamiento
+        </div>
+
+        <div id="timer">00:00</div>
+
+        <p id="status">
+            Tu dado está disponible.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    Cold hands, warm hearts & a little competition.
+</footer>
+
+</main>
+
+<script>
+
+"use strict";
+
+// CONFIGURACIÓN
+
+const WAIT_MINUTES = 3;
+
+const $ = id => document.getElementById(id);
+
+let nextRoll = 0;
+
+try {
+
+    const saved = Number(
+        localStorage.getItem("cabinNextRoll")
+    );
+
+    if (Number.isFinite(saved)) {
+        nextRoll = saved;
+    }
+
+} catch (error) {
+    console.warn(error);
+}
+
+// GENERADOR ALEATORIO SIN SESGO DE MÓDULO
+
+function randomInt(max) {
+
+    const a = new Uint32Array(1);
+
+    const limit =
+        4294967296 - (4294967296 % max);
+
+    do {
+
+        crypto.getRandomValues(a);
+
+    } while (a[0] >= limit);
+
+    return a[0] % max;
+
+}
+
+// DIFICULTADES METEOROLÓGICAS
+
+const difficulties = [
+
+    {
+        title: "Cielo despejado",
+        icon: "✧",
+        penalty: 0,
+
+        descriptions: [
+
+            "El viento se calma por un instante y consigues realizar tu maniobra sin dificultades.",
+
+            "La nieve deja de caer momentáneamente. Tienes una visión perfecta del campo.",
+
+            "Una corriente de aire favorable acompaña el movimiento de tu escoba."
+
+        ]
+    },
+
+    {
+        title: "Nevada ligera",
+        icon: "❄",
+        penalty: 2,
+
+        descriptions: [
+
+            "Los copos de nieve se acumulan sobre tus gafas y dificultan ligeramente tu visión.",
+
+            "El frío entumece tus dedos y pierdes un poco de precisión durante la maniobra.",
+
+            "Una pequeña ráfaga helada te obliga a corregir la dirección de tu escoba."
+
+        ]
+    },
+
+    {
+        title: "Ráfaga de nieve",
+        icon: "❆",
+        penalty: 4,
+
+        descriptions: [
+
+            "Una ráfaga helada reduce tu visibilidad y te obliga a corregir bruscamente la trayectoria de tu escoba.",
+
+            "La nieve se intensifica repentinamente y pierdes parte del control de tu maniobra.",
+
+            "El viento lateral desvía tu escoba y dificulta considerablemente tu acción."
+
+        ]
+    },
+
+    {
+        title: "Ventisca intensa",
+        icon: "❅",
+        penalty: 6,
+
+        descriptions: [
+
+            "Una fuerte ventisca cubre el campo de blanco y apenas consigues distinguir lo que tienes delante.",
+
+            "Una corriente de aire violenta sacude tu escoba y compromete seriamente tu equilibrio.",
+
+            "La nieve y el viento te desorientan por completo durante unos instantes, dificultando tu acción."
+
+        ]
+    }
+
+];
+
+// LANZAMIENTO ÚNICO
+
+$("rollButton").addEventListener("click", () => {
+
+    if (Date.now() < nextRoll) return;
+
+    // Número aleatorio del 1 al 20.
+
+    const raw = randomInt(20) + 1;
+
+    // Dificultad aleatoria independiente.
+
+    const weather =
+        difficulties[randomInt(difficulties.length)];
+
+    const description = weather.descriptions[
+        randomInt(weather.descriptions.length)
+    ];
+
+    // Resultado con penalización aplicada.
+
+    const total = Math.max(
+        0,
+        raw - weather.penalty
+    );
+
+    // Animación del dado.
+
+    const die = $("die");
+
+    die.classList.remove("rolling");
+
+    void die.offsetWidth;
+
+    $("dieNumber").textContent = raw;
+
+    die.classList.add("rolling");
+
+    // Mostrar situación meteorológica.
+
+    $("weather").hidden = false;
+
+    $("weatherIcon").textContent =
+        weather.icon;
+
+    $("weatherTitle").textContent =
+        weather.title;
+
+    $("weatherDescription").textContent =
+        description;
+
+    $("penaltyText").textContent =
+        weather.penalty === 0
+
+        ? "No se te restará ningún punto."
+
+        : "Se te restan " +
+          weather.penalty +
+          " puntos de tu tirada.";
+
+    $("original").textContent = raw;
+
+    $("penalty").textContent =
+        weather.penalty === 0
+        ? "0"
+        : "−" + weather.penalty;
+
+    $("final").textContent = total;
+
+    // Bloqueo de tres minutos.
+
+    nextRoll = Date.now() +
+        WAIT_MINUTES * 60 * 1000;
+
+    try {
+
+        localStorage.setItem(
+            "cabinNextRoll",
+            String(nextRoll)
+        );
+
+    } catch (error) {
+        console.warn(error);
+    }
+
+    updateTimer();
+
+});
+
+// TEMPORIZADOR
+
+function updateTimer() {
+
+    const remaining = Math.max(
+
+        0,
+
+        Math.ceil(
+            (nextRoll - Date.now()) / 1000
+        )
+
+    );
+
+    const minutes =
+        Math.floor(remaining / 60);
+
+    const seconds = remaining % 60;
+
+    $("timer").textContent =
+
+        String(minutes).padStart(2, "0") +
+
+        ":" +
+
+        String(seconds).padStart(2, "0");
+
+    $("rollButton").disabled =
+        remaining > 0;
+
+    $("status").textContent =
+
+        remaining > 0
+
+        ? "Espera hasta tu siguiente lanzamiento."
+
+        : "Tu dado está disponible.";
+
+}
+
+setInterval(updateTimer, 1000);
+
+updateTimer();
+
+// NIEVE DECORATIVA
+
+for (let i = 0; i < 35; i++) {
+
+    const flake = document.createElement("span");
+
+    flake.className = "flake";
+
+    flake.textContent = "❄";
+
+    flake.style.left =
+        Math.random() * 100 + "%";
+
+    flake.style.fontSize =
+        6 + Math.random() * 12 + "px";
+
+    flake.style.animationDuration =
+        8 + Math.random() * 15 + "s";
+
+    flake.style.animationDelay =
+        -Math.random() * 20 + "s";
+
+    $("snow").appendChild(flake);
+
+}
+
+</script>
+
+</body>
+</html>
